@@ -104,11 +104,11 @@ EOF
 mountpoint="${mount_point}/writable"
 
 # Автоматически определяем точные имена файлов установленного ядра 7.3
-vmlinuz_file=$(basename "$(ls "$mountpoint"/boot/vmlinuz-7.3.* 2>/dev/null | head -n 1)" 2>/dev/null || echo "")
-initrd_file=$(basename "$(ls "$mountpoint"/boot/initrd.img-7.3.* 2>/dev/null | head -n 1)" 2>/dev/null || echo "")
+vmlinuz_file=$(basename "$(ls "$mountpoint"/boot/vmlinuz-7.4.* 2>/dev/null | head -n 1)" 2>/dev/null || echo "")
+initrd_file=$(basename "$(ls "$mountpoint"/boot/initrd.img-7.4.* 2>/dev/null | head -n 1)" 2>/dev/null || echo "")
 
 if [ -z "$vmlinuz_file" ] || [ -z "$initrd_file" ]; then
-    echo "КРИТИЧЕСКАЯ ОШИБКА: Ядро или initramfs версии 7.3 не найдены в /boot распакованной rootfs!"
+    echo "КРИТИЧЕСКАЯ ОШИБКА: Ядро или initramfs версии 7.4 не найдены в /boot распакованной rootfs!"
     exit 1
 fi
 
@@ -192,7 +192,7 @@ generate_grub_cfg() {
 set default="0"
 set timeout="3"
 
-menuentry "Ubuntu 26.10 LTS (Linux 7.3 Mainline patched)" {
+menuentry "Ubuntu 26.10 LTS (Linux 7.4 Mainline)" {
     insmod gzio
     insmod part_gpt
     insmod ext2
