@@ -44,11 +44,11 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/anmansky-cmd/
 cd temp_repo
 
 # Выкачиваем файлы только из нужных папок с патчами
-git sparse-checkout set patches/01_collabora patches/02_misc
+#git sparse-checkout set patches/01_collabora patches/02_misc
 
 # Копируем их наружу в вашу общую папку patches
-cp patches/01_collabora/*.patch ../
-cp patches/02_misc/*.patch ../
+#cp patches/01_collabora/*.patch ../
+#cp patches/02_misc/*.patch ../
 
 # Выходим обратно и удаляем временный репозиторий
 cd .. && rm -rf temp_repo
@@ -61,13 +61,13 @@ cd .. && rm -rf temp_repo
 # 3570-media-rkvdec-add-VP9-VDPU381-decoder-support.patch
 #wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script/kernel/linux-7.3/files/3570-media-rkvdec-add-VP9-VDPU381-decoder-support.patch
 # 3571-media-rkvdec-vp9-fix-altref-vscale-and-segmap-size-for-2K-decode.patch
-wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script/kernel/linux-7.3/files/3571-media-rkvdec-vp9-fix-altref-vscale-and-segmap-size-for-2K-decode.patch
+#wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script/kernel/linux-7.3/files/3571-media-rkvdec-vp9-fix-altref-vscale-and-segmap-size-for-2K-decode.patch
 # 3572-media-rkvdec-vdpu381-add-VP9-profile-2-10bit-support.patch
-wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script/kernel/linux-7.3/files/3572-media-rkvdec-vdpu381-add-VP9-profile-2-10bit-support.patch
+#wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script/kernel/linux-7.3/files/3572-media-rkvdec-vdpu381-add-VP9-profile-2-10bit-support.patch
 # 3573-media-rkvdec-vdpu381-vp9-use-the-real-buffer-stride.patch
-wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script/kernel/linux-7.3/files/3573-media-rkvdec-vdpu381-vp9-use-the-real-buffer-stride.patch
+#wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script/kernel/linux-7.3/files/3573-media-rkvdec-vdpu381-vp9-use-the-real-buffer-stride.patch
 # 3574-media-rkvdec-Add-support-for-the-VDPU346-variant.patch
-wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script/kernel/linux-7.3/files/3574-media-rkvdec-Add-support-for-the-VDPU346-variant.patch
+#wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script/kernel/linux-7.3/files/3574-media-rkvdec-Add-support-for-the-VDPU346-variant.patch
 # ДОБАВИТЬ: патч питания SD-слота для NanoPC-T6
 ## wget -O nanopc-t6-sdmmc-regulator.patch \
 #  "https://lore.kernel.org/r/20240102024054.1030313-1-inindev@gmail.com/raw"
@@ -78,13 +78,13 @@ wget https://raw.githubusercontent.com/warpme/minimyth2/refs/heads/master/script
 cd "$BASE_DIR/source"
 
 # Применение патчей
-echo "=== Применение патчей ==="
-for patch_file in "$BASE_DIR"/patches/*.patch; do
-    echo "Применяется: $patch_file"
-    patch -p1 --forward < "$patch_file" || true
-done
+#echo "=== Применение патчей ==="
+#for patch_file in "$BASE_DIR"/patches/*.patch; do
+ #   echo "Применяется: $patch_file"
+  #  patch -p1 --forward < "$patch_file" || true
+#done
 
-cd "$BASE_DIR/source"
+#cd "$BASE_DIR/source"
 
 # Применение патчей стабильности rkvdec медиадекодера
 #echo "=== Применение патчей ==="
