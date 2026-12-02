@@ -31,7 +31,7 @@ jobs:
             python3 python-is-python3 fdisk debhelper python3-pyelftools python3-setuptools \
             python3-pkg-resources swig libfdt-dev libpython3-dev gawk ncurses-dev \
             libelf-dev libgnutls28-dev libdw-dev uuid-dev gdisk \
-            debootstrap qemu-user-static binfmt-support \
+            debootstrap qemu-user-binfmt binfmt-support \
             gcc-aarch64-linux-gnu crossbuild-essential-arm64 \
             squashfs-tools arch-install-scripts wget
 
