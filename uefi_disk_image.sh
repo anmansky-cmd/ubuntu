@@ -72,10 +72,11 @@ wait_loopdev "${disk}${partition_char}2" 60
 # ШАГ 2: Форматирование разделов
 # ============================================================
 echo "=== Форматирование ESP (FAT32) ==="
-# Явно задаём UUID ESP в ВЕРХНЕМ регистре (формат XXXX-XXXX),
-# чтобы он совпадал с тем, что ожидают fstab/mount/GRUB для vfat.
-esp_uuid="$(uuidgen | cut -c1-4 | tr '[:lower:]' '[:upper:]')-$(uuidgen | cut -c1-4 | tr '[:lower:]' '[:upper:]')"
-mkfs.vfat -F 32 -n ESP -i "${esp_uuid}" "${disk}${partition_char}1"
+# mkfs.vfat -i принимает 32-битный Volume ID как 8 hex-символов БЕЗ дефиса.
+# blkid затем отобразит его в виде XXXX-XXXX (с дефисом, верхний регистр).
+esp_volid="$(uuidgen | cut -c1-8 | tr '[:lower:]' '[:upper:]')"
+echo "ESP Volume ID (raw): ${esp_volid}"
+mkfs.vfat -F 32 -n ESP -i "${esp_volid}" "${disk}${partition_char}1"
 
 echo "=== Форматирование rootfs (ext4) ==="
 root_uuid=$(uuidgen | tr '[:upper:]' '[:lower:]')
@@ -84,7 +85,7 @@ mkfs.ext4 -U "${root_uuid}" -L desktop-rootfs "${disk}${partition_char}2"
 # Перечитываем фактические UUID с разделов (источник истины)
 esp_uuid_actual=$(blkid -s UUID -o value "${disk}${partition_char}1")
 root_uuid_actual=$(blkid -s UUID -o value "${disk}${partition_char}2")
-echo "ESP UUID:  ${esp_uuid_actual}"
+echo "ESP UUID:  ${esp_uuid_actual}"    # ожидаем XXXX-XXXX в верхнем регистре
 echo "ROOT UUID: ${root_uuid_actual}"
 
 # ============================================================
