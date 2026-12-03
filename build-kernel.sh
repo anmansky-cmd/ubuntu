@@ -143,7 +143,7 @@ export ARCH=arm64
 export CROSS_COMPILE=aarch64-linux-gnu-
 
 # Генерация базового конфига ядра ARM64 и накат нашего оптимизированного слоя
-./scripts/kconfig/merge_config.sh arch/arm64/configs/defconfig my-add.txt
+cp "$GITHUB_WORKSPACE/my-add.txt" .config#./scripts/kconfig/merge_config.sh arch/arm64/configs/defconfig my-add.txt
 
 # Отключение тяжелой отладочной информации (экономия места и ОЗУ при сборке)
 ./scripts/config --set-val DEBUG_INFO_NONE y
