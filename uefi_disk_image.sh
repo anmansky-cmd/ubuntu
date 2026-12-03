@@ -72,11 +72,20 @@ wait_loopdev "${disk}${partition_char}2" 60
 # ШАГ 2: Форматирование разделов
 # ============================================================
 echo "=== Форматирование ESP (FAT32) ==="
-mkfs.vfat -F 32 -n ESP "${disk}${partition_char}1"
+# Явно задаём UUID ESP в ВЕРХНЕМ регистре (формат XXXX-XXXX),
+# чтобы он совпадал с тем, что ожидают fstab/mount/GRUB для vfat.
+esp_uuid="$(uuidgen | cut -c1-4 | tr '[:lower:]' '[:upper:]')-$(uuidgen | cut -c1-4 | tr '[:lower:]' '[:upper:]')"
+mkfs.vfat -F 32 -n ESP -i "${esp_uuid}" "${disk}${partition_char}1"
 
 echo "=== Форматирование rootfs (ext4) ==="
-root_uuid=$(uuidgen)
+root_uuid=$(uuidgen | tr '[:upper:]' '[:lower:]')
 mkfs.ext4 -U "${root_uuid}" -L desktop-rootfs "${disk}${partition_char}2"
+
+# Перечитываем фактические UUID с разделов (источник истины)
+esp_uuid_actual=$(blkid -s UUID -o value "${disk}${partition_char}1")
+root_uuid_actual=$(blkid -s UUID -o value "${disk}${partition_char}2")
+echo "ESP UUID:  ${esp_uuid_actual}"
+echo "ROOT UUID: ${root_uuid_actual}"
 
 # ============================================================
 # ШАГ 3: Монтирование и распаковка rootfs
@@ -90,12 +99,12 @@ tar -xpf "${rootfs}" -C ${mount_point}/writable
 # ============================================================
 # ШАГ 4: Настройка fstab
 # ============================================================
-esp_uuid=$(blkid -s UUID -o value "${disk}${partition_char}1")
-
+# ВАЖНО: UUID ESP (vfat) записываем как есть — в ВЕРХНЕМ регистре.
+# UUID rootfs (ext4) — в нижнем. Никаких ${var,,} для ESP.
 cat > ${mount_point}/writable/etc/fstab << EOF
 # <file system>     <mount point>  <type>  <options>   <dump>  <fsck>
-UUID=${root_uuid,,} /              ext4    defaults,x-systemd.growfs    0       1
-UUID=${esp_uuid,,}  /boot/efi      vfat    defaults                     0       2
+UUID=${root_uuid_actual,,} /              ext4    defaults,x-systemd.growfs    0       1
+UUID=${esp_uuid_actual}  /boot/efi      vfat    defaults                     0       2
 EOF
 
 # ============================================================
@@ -103,7 +112,7 @@ EOF
 # ============================================================
 mountpoint="${mount_point}/writable"
 
-# Автоматически определяем точные имена файлов установленного ядра 7.3
+# Автоматически определяем точные имена файлов установленного ядра 7.4
 vmlinuz_file=$(basename "$(ls "$mountpoint"/boot/vmlinuz-7.4.* 2>/dev/null | head -n 1)" 2>/dev/null || echo "")
 initrd_file=$(basename "$(ls "$mountpoint"/boot/initrd.img-7.4.* 2>/dev/null | head -n 1)" 2>/dev/null || echo "")
 
@@ -196,8 +205,8 @@ menuentry "Ubuntu 26.10 LTS (Linux 7.4 Mainline)" {
     insmod gzio
     insmod part_gpt
     insmod ext2
-    search --no-floppy --fs-uuid --set=root ${root_uuid}
-    linux /boot/${vmlinuz_file} root=UUID=${root_uuid} rw rootwait console=ttyS2,1500000n8 console=tty1
+    search --no-floppy --fs-uuid --set=root ${root_uuid_actual}
+    linux /boot/${vmlinuz_file} root=UUID=${root_uuid_actual} rw rootwait console=ttyS2,1500000n8 console=tty1
     initrd /boot/${initrd_file}
     devicetree /boot/rk3588-nanopc-t6.dtb
 }
@@ -206,8 +215,8 @@ menuentry "Ubuntu 26.10 LTS (rescue mode)" {
     insmod gzio
     insmod part_gpt
     insmod ext2
-    search --no-floppy --fs-uuid --set=root ${root_uuid}
-    linux /boot/${vmlinuz_file} root=UUID=${root_uuid} rw rootwait single
+    search --no-floppy --fs-uuid --set=root ${root_uuid_actual}
+    linux /boot/${vmlinuz_file} root=UUID=${root_uuid_actual} rw rootwait single
     initrd /boot/${initrd_file}
     devicetree /boot/rk3588-nanopc-t6.dtb
 }
