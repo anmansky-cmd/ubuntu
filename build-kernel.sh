@@ -160,6 +160,8 @@ sed -i 's/CONFIG_LOCALVERSION="-ARCH"/CONFIG_LOCALVERSION=""/' .config
 # Безопасные флаги оптимизации под архитектуру ARMv8-A
 export KCFLAGS="-march=armv8-a+crypto+crc -mtune=generic"
 
+sed -i 's/\$(call cmd,dtb_install)/mkdir -p \$(dir \$@); \$(call cmd,dtb_install)/' scripts/Makefile.dtbinst
+
 echo "=== Запуск компиляции deb-пакетов ==="
 make -j$(nproc) LOCALVERSION="-rockchip" deb-pkg
 
