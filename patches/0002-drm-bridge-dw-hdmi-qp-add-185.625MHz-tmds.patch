@@ -1,0 +1,19 @@
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -54,6 +54,7 @@ static const struct dw_hdmi_audio_tmds_n {
+ 	{ .tmds = 148500000, .n_32k = 4096, .n_44k1 = 6272, .n_48k = 6144, },
+ 	{ .tmds = 154000000, .n_32k = 4096, .n_44k1 = 5544, .n_48k = 6144, },
+ 	{ .tmds = 162000000, .n_32k = 4096, .n_44k1 = 5684, .n_48k = 6144, },
++	{ .tmds = 185625000, .n_32k = 4096, .n_44k1 = 6272, .n_48k = 6144, },
+ 
+ 	/* For 297 MHz+ HDMI spec have some other rule for setting N */
+ 	{ .tmds = 297000000, .n_32k = 3073, .n_44k1 = 4704, .n_48k = 5120, },
+@@ -78,6 +79,7 @@ static const struct dw_hdmi_audio_tmds_cts {
+ 	{ .tmds = 148500000, .cts_32k = 148500, .cts_44k1 = 168750, .cts_48k = 148500, },
+ 	{ .tmds = 154000000, .cts_32k = 154000, .cts_44k1 = 154000, .cts_48k = 154000, },
+ 	{ .tmds = 162000000, .cts_32k = 162000, .cts_44k1 = 166250, .cts_48k = 162000, },
++	{ .tmds = 185625000, .cts_32k = 185625, .cts_44k1 = 210937, .cts_48k = 185625, },
+ 	{ .tmds = 297000000, .cts_32k = 222750, .cts_44k1 = 247500, .cts_48k = 247500, },
+ 	{ .tmds = 594000000, .cts_32k = 445500, .cts_44k1 = 495000, .cts_48k = 495000, },
+ 	{ .tmds = 0,         .cts_32k = 0,      .cts_44k1 = 0,      .cts_48k = 0,      },
+
