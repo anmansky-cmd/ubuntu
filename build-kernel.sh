@@ -161,7 +161,7 @@ sed -i 's/CONFIG_LOCALVERSION="-ARCH"/CONFIG_LOCALVERSION=""/' .config
 export KCFLAGS="-march=armv8-a+crypto+crc -mtune=generic"
 
 echo "=== Запуск компиляции deb-пакетов ==="
-fakeroot make -j$(nproc) LOCALVERSION="-rockchip" deb-pkg
+make -j$(nproc) LOCALVERSION="-rockchip" deb-pkg
 
 # Сохранение версии релиза
 tmp_var=$(make LOCALVERSION="-rockchip" -s kernelrelease)
