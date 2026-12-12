@@ -1,0 +1,11 @@
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -57,6 +57,7 @@ static const struct dw_hdmi_audio_tmds_n {
+ 	{ .tmds = 54000000,  .n_32k = 4096, .n_44k1 = 6272,  .n_48k = 6144,  },
+ 	{ .tmds = 74250000,  .n_32k = 4096, .n_44k1 = 6272,  .n_48k = 6144,  },
+ 	{ .tmds = 148500000, .n_32k = 4096, .n_44k1 = 6272,  .n_48k = 6144,  },
++	{ .tmds = 185625000, .n_32k = 4096, .n_44k1 = 6272,  .n_48k = 6144,  },
+ 	{ .tmds = 297000000, .n_32k = 3072, .n_44k1 = 4704,  .n_48k = 5120,  },
+ 	{ .tmds = 594000000, .n_32k = 3072, .n_44k1 = 9408,  .n_48k = 10240, },
+ 	{ .tmds = 0,         .n_32k = 0,    .n_44k1 = 0,     .n_48k = 0,     },
+
