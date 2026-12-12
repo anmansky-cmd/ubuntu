@@ -38,7 +38,7 @@ git clone --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux
 
 # Скачивание патчей медиа-декодера rkvdec
 mkdir patches && cd patches
-wget https://raw.githubusercontent.com/anmansky-cmd/ubuntu/refs/heads/main/patches/0002-drm-bridge-dw-hdmi-qp-add-185.625MHz-tmds.patch
+wget https://raw.githubusercontent.com/anmansky-cmd/ubuntu/refs/heads/main/patches/0001-drm-bridge-dw-hdmi-qp-add-185.625MHz-tmds.patch
 # Инициализируем «умное» клонирование только структуры репозитория
 git clone --depth 1 --filter=blob:none --sparse https://github.com/anmansky-cmd/linux-rockchip.git temp_repo
 cd temp_repo
